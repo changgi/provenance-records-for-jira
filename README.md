@@ -1,5 +1,7 @@
 # Provenance for Jira
 
+[![verify](https://github.com/changgi/provenance-records-for-jira/actions/workflows/verify.yml/badge.svg)](https://github.com/changgi/provenance-records-for-jira/actions/workflows/verify.yml)
+
 **Turn a Jira issue into a record you can defend.**
 
 Every organisation is legally required to keep some work and destroy the rest on
