@@ -87,6 +87,9 @@ test('end to end: classify, review, decide, comment and audit on a Jira issue', 
   const file = await getRecordFile({ issueKey: 'GOV-101' }, CTX);
   assert.match(file, /verified/);
 
+  const afterDecision = await dispositionReview({ issueKey: 'GOV-101' }, CTX);
+  assert.match(afterDecision, /State: Disposed/, 'a transferred record leaves the due queue');
+
   const chain = await storage.get('aud#GOV-101');
   assert.equal(verifyChain(chain).valid, true);
   assert.equal(chain.length, 5, 'classify, hold, release, decision and comment are all recorded');

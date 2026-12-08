@@ -22,7 +22,7 @@ const LOZENGE = {
   PERMANENT: 'default',
   UNCLASSIFIED: 'default',
   AWAITING_ANCHOR: 'warning',
-  DISPOSED: 'default',
+  DISPOSED: 'success',
 };
 
 const DECISIONS = [

@@ -126,6 +126,7 @@ function Register() {
           <Stat value={t.due} label="due now" />
           <Stat value={t.dueSoon} label={`due ≤ ${summary.settings.reviewWindowDays}d`} />
           <Stat value={t.onHold} label="on legal hold" />
+          <Stat value={t.disposed} label="disposed" />
           <Stat value={t.auditBreaks} label="audit breaks" />
         </Inline>
 

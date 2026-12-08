@@ -2,89 +2,94 @@ TAP version 13
 # Subtest: sha256 matches the FIPS test vector
 ok 1 - sha256 matches the FIPS test vector
   ---
-  duration_ms: 4.398493
+  duration_ms: 4.783794
   ...
 # Subtest: retention periods parse and add without drifting a day
 ok 2 - retention periods parse and add without drifting a day
   ---
-  duration_ms: 0.75166
+  duration_ms: 0.827601
   ...
 # Subtest: classification finds the right series with explainable evidence
 ok 3 - classification finds the right series with explainable evidence
   ---
-  duration_ms: 10.279177
+  duration_ms: 4.819383
   ...
 # Subtest: classification refuses to guess on thin evidence
 ok 4 - classification refuses to guess on thin evidence
   ---
-  duration_ms: 0.74724
+  duration_ms: 0.657831
   ...
 # Subtest: disposition arithmetic covers active, due soon, due and permanent
 ok 5 - disposition arithmetic covers active, due soon, due and permanent
   ---
-  duration_ms: 6.872615
+  duration_ms: 3.901992
+  ...
+# Subtest: a recorded disposal becomes DISPOSED and leaves the due queue
+ok 6 - a recorded disposal becomes DISPOSED and leaves the due queue
+  ---
+  duration_ms: 0.352221
   ...
 # Subtest: a legal hold suspends disposition regardless of the clock
-ok 6 - a legal hold suspends disposition regardless of the clock
+ok 7 - a legal hold suspends disposition regardless of the clock
   ---
-  duration_ms: 0.390431
+  duration_ms: 0.29055
   ...
 # Subtest: decision guardrails block hold destruction and schedule conflicts
-ok 7 - decision guardrails block hold destruction and schedule conflicts
+ok 8 - decision guardrails block hold destruction and schedule conflicts
   ---
-  duration_ms: 0.48945
+  duration_ms: 0.3877
   ...
 # Subtest: audit chain verifies and detects tampering
-ok 8 - audit chain verifies and detects tampering
+ok 9 - audit chain verifies and detects tampering
   ---
-  duration_ms: 1.550631
+  duration_ms: 1.339281
   ...
 # Subtest: record file ties series, disposition, hold and audit together
-ok 9 - record file ties series, disposition, hold and audit together
+ok 10 - record file ties series, disposition, hold and audit together
   ---
-  duration_ms: 1.152721
+  duration_ms: 1.179381
   ...
 # Subtest: register summarises coverage, urgency and holds
-ok 10 - register summarises coverage, urgency and holds
+ok 11 - register summarises coverage, urgency and holds
   ---
-  duration_ms: 23.345147
+  duration_ms: 13.92493
   ...
 # Subtest: schedule import validation rejects unusable data
-ok 11 - schedule import validation rejects unusable data
+ok 12 - schedule import validation rejects unusable data
   ---
-  duration_ms: 0.5674
+  duration_ms: 0.30877
   ...
 # Subtest: search returns relevant series for a free-text query
-ok 12 - search returns relevant series for a free-text query
+ok 13 - search returns relevant series for a free-text query
   ---
-  duration_ms: 0.506631
+  duration_ms: 0.595201
   ...
 # Subtest: end to end: classify, review, decide, comment and audit on a Jira issue
-ok 13 - end to end: classify, review, decide, comment and audit on a Jira issue
+ok 14 - end to end: classify, review, decide, comment and audit on a Jira issue
   ---
-  duration_ms: 39.925899
+  duration_ms: 52.869468
   ...
 # Subtest: a destroy decision that the schedule forbids needs an override and a rationale
-ok 14 - a destroy decision that the schedule forbids needs an override and a rationale
+ok 15 - a destroy decision that the schedule forbids needs an override and a rationale
   ---
-  duration_ms: 5.122754
+  duration_ms: 6.034054
   ...
 # Subtest: unclassified text is never given a retention period
-ok 15 - unclassified text is never given a retention period
+ok 16 - unclassified text is never given a retention period
   ---
-  duration_ms: 3.019642
+  duration_ms: 1.845501
   ...
 # Subtest: register and rule explanation read from the same store
-ok 16 - register and rule explanation read from the same store
+ok 17 - register and rule explanation read from the same store
   ---
-  duration_ms: 7.836426
+  duration_ms: 6.919925
   ...
-1..16
-# tests 16
+1..17
+# tests 17
 # suites 0
-# pass 16
+# pass 17
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 335.935701
+# duration_ms 274.565267

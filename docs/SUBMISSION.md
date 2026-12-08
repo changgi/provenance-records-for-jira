@@ -134,7 +134,7 @@ review conversationally, with the same refusals.
 
 ## Accomplishments we are proud of
 
-* Sixteen tests, including end-to-end flows through the real service, tool and
+* Seventeen tests, including end-to-end flows through the real service, tool and
   storage layers against a mock Forge API: classify → review → hold → refused
   destruction → release → recorded decision → Jira comment → verified chain, plus
   a tampering test that breaks the chain exactly where it was edited.

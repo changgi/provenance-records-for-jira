@@ -89,7 +89,7 @@ data/retention-schedule.json     source of the bundled sample schedule (26 serie
 scripts/validate_manifest.py     manifest lint that runs in CI
 scripts/build-data.mjs           generates src/core/schedule.data.js
 scripts/build-preview.mjs        builds preview/provenance-preview.html
-tests/                           16 tests: engine + end-to-end tool flows against a mock Forge API
+tests/                           17 tests: engine + end-to-end tool flows against a mock Forge API
 docs/                            submission write-up, judge test guide, deploy, demo script, architecture
 ```
 
@@ -97,7 +97,7 @@ docs/                            submission write-up, judge test guide, deploy, 
 
 ```bash
 node tests/setup-mocks.mjs      # tiny in-memory @forge/api + @forge/kvs doubles
-npm test                        # 16/16
+npm test                        # 17/17
 python3 scripts/validate_manifest.py
 node scripts/build-preview.mjs  # then open preview/provenance-preview.html
 ```

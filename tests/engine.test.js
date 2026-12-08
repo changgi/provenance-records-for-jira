@@ -75,6 +75,18 @@ test('disposition arithmetic covers active, due soon, due and permanent', () => 
   assert.equal(permanent.dueDate, null);
 });
 
+test('a recorded disposal becomes DISPOSED and leaves the due queue', () => {
+  const entry = getEntry('FIN-02', index);
+  const disposed = computeDisposition(
+    entry,
+    { closedOn: '2010-01-01', decided: { decision: 'destroy', at: '2026-12-01T00:00:00.000Z' } },
+    { now: NOW },
+  );
+  assert.equal(disposed.state, STATES.DISPOSED);
+  assert.equal(disposed.dueDate, null);
+  assert.match(disposed.reason, /Destruction recorded/);
+});
+
 test('a legal hold suspends disposition regardless of the clock', () => {
   const entry = getEntry('FIN-02', index);
   const result = computeDisposition(

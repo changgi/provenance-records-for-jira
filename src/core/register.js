@@ -38,7 +38,8 @@ export function summarizeRegister(records, { now = new Date(), dueSoonDays = 90 
     byFunction.set(key, bucket);
   }
 
-  const urgency = (row) => (row.state === STATES.DUE ? 0 : row.state === STATES.DUE_SOON ? 1 : row.state === STATES.ON_HOLD ? 2 : 3);
+  const urgency = (row) =>
+    row.state === STATES.DUE ? 0 : row.state === STATES.DUE_SOON ? 1 : row.state === STATES.ON_HOLD ? 2 : row.state === STATES.DISPOSED ? 4 : 3;
   const sorted = [...rows].sort((a, b) => {
     const byState = urgency(a) - urgency(b);
     if (byState !== 0) return byState;
@@ -55,7 +56,8 @@ export function summarizeRegister(records, { now = new Date(), dueSoonDays = 90 
       dueSoon: count(STATES.DUE_SOON),
       due: count(STATES.DUE),
       onHold: count(STATES.ON_HOLD),
-      permanent: count(STATES.PERMANENT) + count(STATES.DISPOSED),
+      permanent: count(STATES.PERMANENT),
+      disposed: count(STATES.DISPOSED),
       awaitingAnchor: count(STATES.AWAITING_ANCHOR),
       auditBreaks: rows.filter((row) => row.auditValid === false).length,
     },

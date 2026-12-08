@@ -242,7 +242,7 @@ export async function recordsComplianceRegister(payload, context) {
   const lines = [
     `Records register${projectKey ? ` for ${projectKey}` : ''} as of ${summary.asOf} (${summary.settings.timeZone})`,
     `Records ${t.records} · classified ${t.classified} (${t.coveragePct}%) · unclassified ${t.unclassified}`,
-    `Due now ${t.due} · due within ${summary.settings.reviewWindowDays} days ${t.dueSoon} · on hold ${t.onHold} · permanent ${t.permanent} · needs a date ${t.awaitingAnchor}`,
+    `Due now ${t.due} · due within ${summary.settings.reviewWindowDays} days ${t.dueSoon} · on hold ${t.onHold} · permanent ${t.permanent} · disposed ${t.disposed} · needs a date ${t.awaitingAnchor}`,
   ];
   if (state) {
     lines.push('', `${state.toUpperCase()} records (${summary.rows.length}):`);

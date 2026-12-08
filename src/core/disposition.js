@@ -80,6 +80,21 @@ export function computeDisposition(entry, record = {}, options = {}) {
     blockedByHold: Boolean(hold),
   };
 
+  const decided = record.decided || record.disposal || null;
+  if (decided && ['destroy', 'transfer'].includes(decided.decision)) {
+    return {
+      ...base,
+      state: STATES.DISPOSED,
+      stateLabel: STATE_LABELS.DISPOSED,
+      reason: `${decided.decision === 'destroy' ? 'Destruction' : 'Transfer'} recorded on ${String(decided.at || '').slice(0, 10)}. The record file and its audit chain are kept as evidence.`,
+      dueDate: null,
+      daysRemaining: null,
+      decidedAt: decided.at || null,
+      decision: decided.decision,
+      nextStep: 'No further disposition action. Export the record file if it is needed for an audit.',
+    };
+  }
+
   if (!period) {
     return {
       ...base,

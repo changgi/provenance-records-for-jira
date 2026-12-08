@@ -8,7 +8,7 @@ Node 24; the code uses only stable APIs that exist in both).
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Engine + end-to-end tests | `node tests/setup-mocks.mjs && node --test tests/*.test.js` | **16 / 16 pass** (saved in `docs/test-output.tap`) |
+| Engine + end-to-end tests | `node tests/setup-mocks.mjs && node --test tests/*.test.js` | **17 / 17 pass** (saved in `docs/test-output.tap`) |
 | Manifest rules | `python3 scripts/validate_manifest.py` | `manifest ok — 9 action, 1 jira:globalPage, 1 jira:issuePanel, 1 rovo:agent, 1 rovo:mcp, 1 rovo:skill` (saved in `docs/manifest-check.txt`) |
 | JSX / ESM syntax | `esbuild <file> --loader=jsx --jsx=automatic` | all 4 entry points and 13 modules parse |
 | Bundling | `esbuild <entry> --bundle --external:@forge/* --external:react` | `src/resolvers/index.js` 66.8 KB, `src/tools/index.js` 71.1 KB, `ui/panel.jsx`, `ui/register.jsx` — every relative import resolves |
@@ -16,9 +16,9 @@ Node 24; the code uses only stable APIs that exist in both).
 | Forge package APIs | checked against `@forge/api@8.6.0`, `@forge/resolver@2.0.2` type definitions | `route` template, `api.asApp()/asUser().requestJira`, `Resolver#define/#getDefinitions` all present; `storage` was removed from `@forge/api` in 8.x, so the app uses **`@forge/kvs`** |
 | Preview build | `node scripts/build-preview.mjs` | `preview/provenance-preview.html` (63 KB, 7 records) rendered from real engine output |
 
-## What the 16 tests cover
+## What the 17 tests cover
 
-Engine (`tests/engine.test.js`, 12):
+Engine (`tests/engine.test.js`, 13):
 
 1. SHA-256 matches the FIPS vectors (`abc`, empty string).
 2. Period parsing and anniversary arithmetic, including 29 Feb → 28 Feb clamp and
@@ -84,7 +84,7 @@ Nothing in this repository claims those five as done.
 ```bash
 node --version                  # 20+
 node tests/setup-mocks.mjs
-node --test tests/*.test.js     # 16/16
+node --test tests/*.test.js     # 17/17
 python3 scripts/validate_manifest.py
 node scripts/build-preview.mjs
 open preview/provenance-preview.html
