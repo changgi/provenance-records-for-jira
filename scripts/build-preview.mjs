@@ -176,7 +176,7 @@ function renderHtml(payload) {
   header { padding:20px 28px; background:#fff; border-bottom:1px solid var(--line); }
   h1 { margin:0 0 4px; font-size:20px; }
   .sub { color:var(--sub); font-size:13px; }
-  main { display:grid; grid-template-columns: 250px 1fr; gap:20px; padding:20px 28px 40px; align-items:start; }
+  main { display:grid; grid-template-columns: 250px minmax(0, 1fr); gap:20px; padding:20px 28px 40px; align-items:start; }
   .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
   .issue-list { display:flex; flex-direction:column; gap:6px; }
   .issue { text-align:left; border:1px solid transparent; background:#fff; border-radius:6px; padding:8px 10px; cursor:pointer; font:inherit; color:var(--ink); }
@@ -198,7 +198,7 @@ function renderHtml(payload) {
   .banner.warn { background:#FFF7D6; border-left:3px solid var(--amber); }
   .banner.info { background:#E9F2FF; border-left:3px solid var(--blue); }
   .audit { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; color:var(--sub); line-height:1.7; }
-  pre { background:#091E42; color:#DEEBFF; padding:12px 14px; border-radius:6px; overflow:auto; font-size:11.5px; line-height:1.55; max-height:280px; }
+  pre { background:#091E42; color:#DEEBFF; padding:12px 14px; border-radius:6px; overflow:auto; font-size:11.5px; line-height:1.55; max-height:280px; max-width:100%; }
   table { width:100%; border-collapse:collapse; font-size:13px; }
   th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
   th { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--sub); }
