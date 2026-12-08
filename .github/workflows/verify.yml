@@ -1,0 +1,28 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Test doubles for @forge/api and @forge/kvs
+        run: node tests/setup-mocks.mjs
+
+      - name: Engine and end-to-end tests
+        run: node --test tests/*.test.js
+
+      - name: Manifest rules (rovo:mcp, rovo:skill, rovo:agent, app.rovo)
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 scripts/validate_manifest.py
