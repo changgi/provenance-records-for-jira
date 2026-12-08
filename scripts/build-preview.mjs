@@ -266,7 +266,7 @@ function renderTools(record) {
 function renderRegister() {
   const t = DATA.register.totals;
   document.getElementById('stats').innerHTML = [
-    [t.records, 'records tracked'], [t.coveragePct + '%', 'classified'], [t.due, 'due now'], [t.dueSoon, 'due ≤ 90 days'], [t.onHold, 'on legal hold'], [t.auditBreaks, 'audit breaks'],
+    [t.records, 'records tracked'], [t.coveragePct + '%', 'classified'], [t.due, 'due now'], [t.dueSoon, 'due ≤ 90 days'], [t.onHold, 'on legal hold'], [t.disposed, 'disposed'], [t.auditBreaks, 'audit breaks'],
   ].map(([v, l]) => '<div class="stat"><b>' + v + '</b><span>' + l + '</span></div>').join('');
   const rows = DATA.register.rows.map(r =>
     '<tr><td><b>' + esc(r.issueKey) + '</b></td><td>' + esc(r.series ? r.seriesCode + ' · ' + r.series : 'Unclassified') + '</td><td>' + pill(r.state, r.stateLabel) + '</td><td>' + esc(r.dueDate || '') + (r.hold ? ' · HOLD' : '') + '</td></tr>'
