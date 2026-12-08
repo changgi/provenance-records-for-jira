@@ -396,6 +396,7 @@ export async function register({ projectKey, state, asOf } = {}) {
       record: {
         closedOn: row.closedOn,
         hold: row.holdActive ? { active: true, reason: row.holdReason } : { active: false },
+        decided: row.decision ? { decision: row.decision, at: row.decidedAt } : null,
       },
       auditCount: row.auditCount || 0,
       auditValid: row.auditValid !== false,

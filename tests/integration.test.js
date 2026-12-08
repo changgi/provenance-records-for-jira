@@ -90,6 +90,9 @@ test('end to end: classify, review, decide, comment and audit on a Jira issue', 
   const afterDecision = await dispositionReview({ issueKey: 'GOV-101' }, CTX);
   assert.match(afterDecision, /State: Disposed/, 'a transferred record leaves the due queue');
 
+  const registerAfter = await recordsComplianceRegister({}, CTX);
+  assert.match(registerAfter, /disposed 1/, 'the register counts the disposed record through its index row');
+
   const chain = await storage.get('aud#GOV-101');
   assert.equal(verifyChain(chain).valid, true);
   assert.equal(chain.length, 5, 'classify, hold, release, decision and comment are all recorded');

@@ -130,6 +130,8 @@ export function indexRowFrom(issueKey, record, { audit = [], projectKey, summary
     closedOn: record?.closedOn || null,
     holdActive: Boolean(record?.hold?.active),
     holdReason: record?.hold?.reason ? String(record.hold.reason).slice(0, 80) : null,
+    decision: record?.decided?.decision || null,
+    decidedAt: record?.decided?.at || null,
     auditCount: audit.length,
     auditValid,
     updatedAt: record?.updatedAt || new Date().toISOString(),

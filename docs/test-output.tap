@@ -2,87 +2,87 @@ TAP version 13
 # Subtest: sha256 matches the FIPS test vector
 ok 1 - sha256 matches the FIPS test vector
   ---
-  duration_ms: 4.783794
+  duration_ms: 3.143433
   ...
 # Subtest: retention periods parse and add without drifting a day
 ok 2 - retention periods parse and add without drifting a day
   ---
-  duration_ms: 0.827601
+  duration_ms: 0.56203
   ...
 # Subtest: classification finds the right series with explainable evidence
 ok 3 - classification finds the right series with explainable evidence
   ---
-  duration_ms: 4.819383
+  duration_ms: 4.841924
   ...
 # Subtest: classification refuses to guess on thin evidence
 ok 4 - classification refuses to guess on thin evidence
   ---
-  duration_ms: 0.657831
+  duration_ms: 0.74979
   ...
 # Subtest: disposition arithmetic covers active, due soon, due and permanent
 ok 5 - disposition arithmetic covers active, due soon, due and permanent
   ---
-  duration_ms: 3.901992
+  duration_ms: 5.703134
   ...
 # Subtest: a recorded disposal becomes DISPOSED and leaves the due queue
 ok 6 - a recorded disposal becomes DISPOSED and leaves the due queue
   ---
-  duration_ms: 0.352221
+  duration_ms: 0.347491
   ...
 # Subtest: a legal hold suspends disposition regardless of the clock
 ok 7 - a legal hold suspends disposition regardless of the clock
   ---
-  duration_ms: 0.29055
+  duration_ms: 0.30002
   ...
 # Subtest: decision guardrails block hold destruction and schedule conflicts
 ok 8 - decision guardrails block hold destruction and schedule conflicts
   ---
-  duration_ms: 0.3877
+  duration_ms: 0.36312
   ...
 # Subtest: audit chain verifies and detects tampering
 ok 9 - audit chain verifies and detects tampering
   ---
-  duration_ms: 1.339281
+  duration_ms: 1.545291
   ...
 # Subtest: record file ties series, disposition, hold and audit together
 ok 10 - record file ties series, disposition, hold and audit together
   ---
-  duration_ms: 1.179381
+  duration_ms: 1.755052
   ...
 # Subtest: register summarises coverage, urgency and holds
 ok 11 - register summarises coverage, urgency and holds
   ---
-  duration_ms: 13.92493
+  duration_ms: 12.702649
   ...
 # Subtest: schedule import validation rejects unusable data
 ok 12 - schedule import validation rejects unusable data
   ---
-  duration_ms: 0.30877
+  duration_ms: 0.36802
   ...
 # Subtest: search returns relevant series for a free-text query
 ok 13 - search returns relevant series for a free-text query
   ---
-  duration_ms: 0.595201
+  duration_ms: 0.44024
   ...
 # Subtest: end to end: classify, review, decide, comment and audit on a Jira issue
 ok 14 - end to end: classify, review, decide, comment and audit on a Jira issue
   ---
-  duration_ms: 52.869468
+  duration_ms: 39.117708
   ...
 # Subtest: a destroy decision that the schedule forbids needs an override and a rationale
 ok 15 - a destroy decision that the schedule forbids needs an override and a rationale
   ---
-  duration_ms: 6.034054
+  duration_ms: 5.071504
   ...
 # Subtest: unclassified text is never given a retention period
 ok 16 - unclassified text is never given a retention period
   ---
-  duration_ms: 1.845501
+  duration_ms: 1.691061
   ...
 # Subtest: register and rule explanation read from the same store
 ok 17 - register and rule explanation read from the same store
   ---
-  duration_ms: 6.919925
+  duration_ms: 6.662755
   ...
 1..17
 # tests 17
@@ -92,4 +92,4 @@ ok 17 - register and rule explanation read from the same store
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 274.565267
+# duration_ms 251.36749
