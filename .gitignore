@@ -5,3 +5,5 @@ dist/
 *.log
 .DS_Store
 .env
+# Korean handoff report — kept in the workspace, not in the public repo
+REPORT.md
