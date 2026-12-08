@@ -1,0 +1,1 @@
+manifest ok — 9 action, 1 jira:globalPage, 1 jira:issuePanel, 1 rovo:agent, 1 rovo:mcp, 1 rovo:skill

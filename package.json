@@ -1,0 +1,21 @@
+{
+  "name": "provenance-records-for-jira",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Provenance for Jira — classify Jira issues as records, compute retention and disposition from a cited schedule, and keep a tamper-evident decision chain. Exposes the same engine as an Atlassian MCP server (rovo:mcp).",
+  "license": "MIT",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "test": "node --test tests/*.test.js",
+    "preview": "node scripts/serve-preview.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  }
+}
