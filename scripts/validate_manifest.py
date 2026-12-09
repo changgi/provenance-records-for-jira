@@ -61,10 +61,28 @@ def main() -> int:
         check(bool(handler), f"function {key} has no handler")
         if "." in handler:
             file_part, _, export = handler.rpartition(".")
-            candidates = [ROOT / f"{file_part}.js", ROOT / f"{file_part}.jsx", ROOT / f"{file_part}/index.js"]
-            exists = any(candidate.exists() for candidate in candidates)
-            check(exists, f"function {key}: handler file '{file_part}' not found")
+            # Forge resolves handler paths from the app's src/ directory, so a
+            # handler of "tools/index.searchRetentionSchedule" lives at
+            # src/tools/index.js. Root-relative paths are accepted too.
+            candidates = [
+                ROOT / "src" / f"{file_part}.js",
+                ROOT / "src" / f"{file_part}.jsx",
+                ROOT / "src" / f"{file_part}/index.js",
+                ROOT / f"{file_part}.js",
+                ROOT / f"{file_part}.jsx",
+                ROOT / f"{file_part}/index.js",
+            ]
+            found = next((c for c in candidates if c.exists()), None)
+            check(found is not None, f"function {key}: handler file '{file_part}' not found")
             check(bool(export), f"function {key}: handler must be '<file>.<export>'")
+            if found is not None and export:
+                source = found.read_text()
+                export_re = re.compile(rf"export\s+(?:async\s+)?(?:function\s+{export}\b|(?:const|let|var)\s+{export}\b)")
+                reexport_re = re.compile(rf"export\s*\{{[^}}]*\b{export}\b[^}}]*\}}")
+                check(
+                    bool(export_re.search(source) or reexport_re.search(source)),
+                    f"function {key}: '{export}' is not exported from '{file_part}'",
+                )
 
     # actions
     for key, action in actions.items():

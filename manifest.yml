@@ -285,27 +285,27 @@ modules:
       skills:
         - records-disposition-review
 
-  function:
-    - key: resolver
-      handler: resolvers/index.handler
-    - key: sched-search-fn
-      handler: tools/index.searchRetentionSchedule
-    - key: classify-record-fn
-      handler: tools/index.classifyRecord
-    - key: disposition-review-fn
-      handler: tools/index.dispositionReview
-    - key: disposition-decision-fn
-      handler: tools/index.recordDispositionDecision
-    - key: place-legal-hold-fn
-      handler: tools/index.placeLegalHold
-    - key: release-legal-hold-fn
-      handler: tools/index.releaseLegalHold
-    - key: get-record-file-fn
-      handler: tools/index.getRecordFile
-    - key: register-summary-fn
-      handler: tools/index.recordsComplianceRegister
-    - key: explain-rule-fn
-      handler: tools/index.explainRetentionRule
+function:
+  - key: resolver
+    handler: resolvers/index.handler
+  - key: sched-search-fn
+    handler: tools/index.searchRetentionSchedule
+  - key: classify-record-fn
+    handler: tools/index.classifyRecord
+  - key: disposition-review-fn
+    handler: tools/index.dispositionReview
+  - key: disposition-decision-fn
+    handler: tools/index.recordDispositionDecision
+  - key: place-legal-hold-fn
+    handler: tools/index.placeLegalHold
+  - key: release-legal-hold-fn
+    handler: tools/index.releaseLegalHold
+  - key: get-record-file-fn
+    handler: tools/index.getRecordFile
+  - key: register-summary-fn
+    handler: tools/index.recordsComplianceRegister
+  - key: explain-rule-fn
+    handler: tools/index.explainRetentionRule
 
 resources:
   - key: panel
