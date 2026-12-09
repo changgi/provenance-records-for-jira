@@ -1,4 +1,4 @@
-import Resolver from '@forge/resolver';
+import ResolverImport from '@forge/resolver';
 import {
   classify,
   assignSeries,
@@ -20,6 +20,10 @@ import { loadContext } from '../service/records.js';
  * an agent go through exactly the same guardrails and write the same audit
  * entries.
  */
+// @forge/resolver is CommonJS (exports.default = Resolver). Depending on how the
+// bundler interops it, the default import can arrive as the class itself or as a
+// namespace object holding it, so pick the constructor either way.
+const Resolver = ResolverImport?.default ?? ResolverImport;
 const resolver = new Resolver();
 
 const issueKeyFrom = (context) => context?.extension?.issue?.key || context?.extension?.issue?.id || null;
