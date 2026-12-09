@@ -15,6 +15,8 @@ blocks the decisions that are forbidden (legal holds, early destruction), and
 writes a tamper-evident trail of who decided what, on which rule, and when — into
 the issue itself and into an audit chain anyone can verify.
 
+**Demo video (3:07): https://youtu.be/zlbYiRG3Puk**
+
 Built for **Codegeist 2026: Build with context. Ship with confidence.**
 Category: **Apps for Specialized Industries**. Bonus entries: **Best app with
 Atlassian MCP** (`rovo:mcp`), **Best Agents** (`rovo:agent` + `rovo:skill` +
