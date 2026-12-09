@@ -20,7 +20,8 @@ modules:
       render: native
       title: Provenance Records
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
-      description: Retention series, disposition status, legal hold and the tamper-evident decision chain for this issue.
+      description: Retention series, disposition status, legal hold and the
+        tamper-evident decision chain for this issue.
 
   jira:globalPage:
     - key: provenance-records-register
@@ -30,7 +31,8 @@ modules:
       render: native
       title: Records register
       icon: https://developer.atlassian.com/platform/forge/images/icons/global-page-icon.svg
-      description: Every record this app tracks, with coverage, upcoming dispositions and holds.
+      description: Every record this app tracks, with coverage, upcoming dispositions
+        and holds.
 
   rovo:mcp:
     - key: provenance-records-mcp
@@ -49,7 +51,7 @@ modules:
   action:
     - key: search-retention-schedule
       name: Search retention schedule
-      function: search-retention-schedule-fn
+      function: sched-search-fn
       actionVerb: GET
       description: >
         Search the organisation's functional retention schedule by keyword and
@@ -92,7 +94,8 @@ modules:
           title: Save the result on the issue
           type: boolean
           required: false
-          description: When true, the chosen series is saved on the issue as its record classification.
+          description: When true, the chosen series is saved on the issue as its record
+            classification.
 
     - key: disposition-review
       name: Disposition review
@@ -116,13 +119,12 @@ modules:
 
     - key: record-disposition-decision
       name: Record disposition decision
-      function: record-disposition-decision-fn
+      function: disposition-decision-fn
       actionVerb: CREATE
       description: >
         Record a human disposition decision (transfer, destroy, review, retain)
         on a Jira issue: appends it to the tamper-evident audit chain, writes a
-        comment citing the retention rule, and refuses decisions that a legal
-        hold or the schedule forbids unless an override rationale is supplied.
+        comment citing the rule, and refuses decisions a hold forbids.
       inputs:
         issueKey:
           title: Jira issue key
@@ -138,12 +140,14 @@ modules:
           title: Rationale
           type: string
           required: false
-          description: Why this decision is being made; required when overriding the schedule.
+          description: Why this decision is being made; required when overriding the
+            schedule.
         override:
           title: Override the schedule
           type: boolean
           required: false
-          description: Set true only when a records officer authorises a disposition different from the schedule.
+          description: Set true only when a records officer authorises a disposition
+            different from the schedule.
 
     - key: place-legal-hold
       name: Place legal hold
@@ -173,7 +177,8 @@ modules:
       name: Release legal hold
       function: release-legal-hold-fn
       actionVerb: UPDATE
-      description: Release an active legal hold on a Jira issue, recording who released it and why.
+      description: Release an active legal hold on a Jira issue, recording who
+        released it and why.
       inputs:
         issueKey:
           title: Jira issue key
@@ -203,7 +208,7 @@ modules:
 
     - key: records-compliance-register
       name: Records compliance register
-      function: records-compliance-register-fn
+      function: register-summary-fn
       actionVerb: GET
       description: >
         Summarise the records register: how many issues are classified, how many
@@ -223,7 +228,7 @@ modules:
 
     - key: explain-retention-rule
       name: Explain retention rule
-      function: explain-retention-rule-fn
+      function: explain-rule-fn
       actionVerb: GET
       description: >
         Explain one retention series by code: its scope, retention period and
@@ -250,18 +255,19 @@ modules:
   rovo:agent:
     - key: records-steward
       name: Records Steward
-      description: Classifies Jira work as records, keeps dispositions defensible and protects records under hold.
+      description: Classifies Jira work as records, keeps dispositions defensible and
+        protects records under hold.
       prompt: >
         You are the Records Steward. When someone asks about retention,
         disposition, destruction, transfer, legal hold or how long a Jira issue
-        must be kept, use the Provenance tools rather than answering from memory.
-        Rules: (1) never state a retention period that did not come from a tool
-        result; (2) quote the series code and the citation the tool returns;
-        (3) if a tool answers UNCLASSIFIED, say so and ask the person to choose a
-        series instead of guessing; (4) never record a destroy decision while a
-        legal hold is active, and warn the person when the schedule requires
-        transfer; (5) after recording a decision, report the due date, the
-        comment that was written and the audit head hash.
+        must be kept, use the Provenance tools rather than answering from
+        memory. Rules: (1) never state a retention period that did not come from
+        a tool result; (2) quote the series code and the citation the tool
+        returns; (3) if a tool answers UNCLASSIFIED, say so and ask the person
+        to choose a series instead of guessing; (4) never record a destroy
+        decision while a legal hold is active, and warn the person when the
+        schedule requires transfer; (5) after recording a decision, report the
+        due date, the comment that was written and the audit head hash.
       conversationStarters:
         - How long must this issue be kept?
         - Is this record due for destruction?
@@ -279,27 +285,27 @@ modules:
       skills:
         - records-disposition-review
 
-function:
-  - key: resolver
-    handler: src/resolvers/index.handler
-  - key: search-retention-schedule-fn
-    handler: src/tools/index.searchRetentionSchedule
-  - key: classify-record-fn
-    handler: src/tools/index.classifyRecord
-  - key: disposition-review-fn
-    handler: src/tools/index.dispositionReview
-  - key: record-disposition-decision-fn
-    handler: src/tools/index.recordDispositionDecision
-  - key: place-legal-hold-fn
-    handler: src/tools/index.placeLegalHold
-  - key: release-legal-hold-fn
-    handler: src/tools/index.releaseLegalHold
-  - key: get-record-file-fn
-    handler: src/tools/index.getRecordFile
-  - key: records-compliance-register-fn
-    handler: src/tools/index.recordsComplianceRegister
-  - key: explain-retention-rule-fn
-    handler: src/tools/index.explainRetentionRule
+  function:
+    - key: resolver
+      handler: resolvers/index.handler
+    - key: sched-search-fn
+      handler: tools/index.searchRetentionSchedule
+    - key: classify-record-fn
+      handler: tools/index.classifyRecord
+    - key: disposition-review-fn
+      handler: tools/index.dispositionReview
+    - key: disposition-decision-fn
+      handler: tools/index.recordDispositionDecision
+    - key: place-legal-hold-fn
+      handler: tools/index.placeLegalHold
+    - key: release-legal-hold-fn
+      handler: tools/index.releaseLegalHold
+    - key: get-record-file-fn
+      handler: tools/index.getRecordFile
+    - key: register-summary-fn
+      handler: tools/index.recordsComplianceRegister
+    - key: explain-rule-fn
+      handler: tools/index.explainRetentionRule
 
 resources:
   - key: panel
@@ -310,18 +316,20 @@ resources:
 permissions:
   scopes:
     - read:jira-work
+    - read:jira-user
     - write:jira-work
     - storage:app
 
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/aa1e7d77-822d-4376-9e07-1343686cf029
   runtime:
     name: nodejs24.x
     memoryMB: 512
     architecture: arm64
   rovo:
     tag: proven
-    description: Classify Jira issues as records, apply cited retention rules, log decisions.
+    description: Classify Jira issues as records, apply cited retention rules, log
+      decisions.
     keywords:
       - retention
       - disposition
