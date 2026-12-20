@@ -108,6 +108,13 @@ The tests exercise the real code paths: classify → review → hold → blocked
 destruction → release → recorded decision → Jira comment → audit verification,
 including a tampering check.
 
+## Gates (self-test · doc numbers)
+
+`.github/workflows/verify.yml` runs the tests and manifest check, then two gate steps:
+
+- Gate self-test — `python3 scripts/gate_selftest.py`: puts defects into the engine and checks that the gate (`node --test tests/engine.test.js tests/integration.test.js`) actually fails — 4 cases (clean + legal-hold guard removed · schedule-conflict guard removed · audit-chain tamper detection removed).
+- Doc–code number sync — `python3 scripts/verify_doc_sync.py --gate`: checks README numbers against the repository — **17** tests · **26** series in `data/retention-schedule.json` · **9** Rovo/MCP tool actions in `manifest.yml`.
+
 ## Deploy
 
 See [docs/DEPLOY.md](docs/DEPLOY.md). Short version:

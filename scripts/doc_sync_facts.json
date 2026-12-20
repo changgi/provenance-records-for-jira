@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "updated": "2026-12-20",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README 와 저장소 실물에서 다시 잰 것만 적는다(2026-12-20).",
+  "scan": [
+    "README.md"
+  ],
+  "history_window_lines": 6,
+  "history_markers": [
+    "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+    "\\b20\\d{2}\\.\\s?\\d{2}\\.\\s?\\d{2}\\b",
+    "\\b20\\d{2}년\\s?\\d{1,2}월",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
+  "keep_marker": "doc-sync:keep",
+  "exempt_files": {},
+  "history_files": {},
+  "facts": [
+    {
+      "id": "tests-count",
+      "project": "provenance-records-for-jira",
+      "label": "시험 수 (tests/*.test.js 의 test(...) 호출)",
+      "value": "17",
+      "as_of": "2026-12-20",
+      "source": "README 「tests/ 17 tests」「npm test # 17/17」 ↔ tests/engine.test.js + tests/integration.test.js 의 test( 호출 = 17 (실행 17 pass · 0 fail)",
+      "stale": [
+        "16 tests",
+        "15 tests",
+        "16/17",
+        "15/17"
+      ],
+      "severity": "fail",
+      "why": "시험을 더하거나 빼면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "command",
+        "command": "{py} -c \"import pathlib;print(sum(len([l for l in p.read_text(encoding='utf-8').splitlines() if l.startswith('test(')]) for p in pathlib.Path('tests').glob('*.test.js')))\""
+      }
+    },
+    {
+      "id": "schedule-series",
+      "project": "provenance-records-for-jira",
+      "label": "번들 보존 일정 시리즈 수 (data/retention-schedule.json entries)",
+      "value": "26",
+      "as_of": "2026-12-20",
+      "source": "README 「source of the bundled sample schedule (26 series)」「DemoGov, 26」 ↔ data/retention-schedule.json entries = 26",
+      "stale": [
+        "25 series",
+        "24 series",
+        "27 series",
+        "25개"
+      ],
+      "severity": "fail",
+      "why": "일정 데이터를 늘리거나 줄이면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "json_len",
+        "path": "data/retention-schedule.json",
+        "field": "entries"
+      }
+    },
+    {
+      "id": "mcp-tools",
+      "project": "provenance-records-for-jira",
+      "label": "Rovo/MCP 도구·action 수 (manifest.yml action function)",
+      "value": "9",
+      "as_of": "2026-12-20",
+      "source": "README 「manifest.yml (9 actions, rovo:mcp, rovo:skill, rovo:agent)」「The same nine operations」 ↔ manifest.yml action 항목의 function: 줄 = 9",
+      "stale": [
+        "8 actions",
+        "10 actions",
+        "8 tools",
+        "10 tools"
+      ],
+      "severity": "fail",
+      "why": "도구(action)를 더하거나 빼면서 README·manifest 주석의 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "regex_count",
+        "path": "manifest.yml",
+        "pattern": "(?m)^      function: "
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — provenance-records-for-jira. '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리, node 가 PATH 에 있어야 하고 node_modules/@forge 테스트 더블이 있어야 한다 — node tests/setup-mocks.mjs). 게이트는 node --test tests/engine.test.js tests/integration.test.js — 분류·보존기간·처분 가드(법적 보존 정지·일정 충돌)·해시 체인·레지스터 시험 17개. 실측(2026-12-20): tests 17 · pass 17.",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-engine-and-integration-tests",
+      "why": "망가뜨리지 않은 상태에서 엔진·엔드투엔드 시험 17개(sha256·기간 산술·분류 근거·얇은 근거 거부·처분 계산·법적 보존 정지·일정 충돌 가드·해시 체인 변조 탐지·기록 파일·레지스터 요약·일정 가져오기 검증·검색)가 초록인가",
+      "mutations": [],
+      "gate": "node --test tests/engine.test.js tests/integration.test.js",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "legal-hold-guard-removed",
+      "why": "validateDecision 의 법적 보존 정지(hold.active) 가드를 빼면(정지 중인 기록을 파기 결정으로 통과시키는 회귀 · CWE-284) 시험이 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "src/core/disposition.js",
+          "find": "  if (record?.hold?.active) {",
+          "replace": "  if (false) {"
+        }
+      ],
+      "gate": "node --test tests/engine.test.js tests/integration.test.js",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "schedule-conflict-guard-removed",
+      "why": "일정이 이관(transfer)을 요구하는데 파기(destroy)로 결정하는 충돌 가드를 빼면(보존 일정을 어기는 처분을 허용하는 회귀) 시험이 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "src/core/disposition.js",
+          "find": "  if (decision === 'destroy' && entry?.disposition === 'transfer') {",
+          "replace": "  if (false) {"
+        }
+      ],
+      "gate": "node --test tests/engine.test.js tests/integration.test.js",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "audit-chain-tamper-detection-removed",
+      "why": "verifyChain 의 항목 해시 대조를 빼면(감사 체인의 변조를 탐지하지 못하는 회귀 · CWE-354) 시험이 0이 아닌 코드로 멈추는가",
+      "mutations": [
+        {
+          "file": "src/core/audit.js",
+          "find": "    if (expected !== entry.hash) return { valid: false, length: chain.length, brokenAt: entry.seq, reason: 'entry hash mismatch' };",
+          "replace": "    if (false) return { valid: false, length: chain.length, brokenAt: entry.seq, reason: 'entry hash mismatch' };"
+        }
+      ],
+      "gate": "node --test tests/engine.test.js tests/integration.test.js",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
