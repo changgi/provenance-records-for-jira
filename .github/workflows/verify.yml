@@ -26,3 +26,9 @@ jobs:
         run: |
           python3 -m pip install --quiet pyyaml
           python3 scripts/validate_manifest.py
+
+      - name: 게이트 자기시험 (결함 주입 — 실제로 멈추는가)
+        run: python3 scripts/gate_selftest.py
+
+      - name: 문서–코드 수치 동기화
+        run: python3 scripts/verify_doc_sync.py --gate
